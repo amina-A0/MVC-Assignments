@@ -1,0 +1,37 @@
+@model GymManagement.ViewModels.UpdatePlanViewModel
+<h1>@ViewData["Title"]</h1>
+<p>Changes apply to new memberships only.</p>
+
+<form asp-action="Edit" asp-route-id="@ViewContext.RouteData.Values["id"]" method="post" class="card edit-form">
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+    <label for="plan-name">Name</label>
+    <input id="plan-name" value="@Model.PlanName" readonly />
+    <small>Plan names can't be changed.</small>
+
+    <div class="fields">
+        <div>
+            <label asp-for="Price"></label>
+            <div class="unit">
+                <input asp-for="Price" type="number" step="0.01" min="0.01" max="99999999.99" required />
+                <span>EGP</span>
+            </div>
+            <span asp-validation-for="Price" class="text-danger"></span>
+        </div>
+        <div>
+            <label asp-for="DurationDays"></label>
+            <div class="unit">
+                <input asp-for="DurationDays" min="1" max="@ViewBag.MaxDays" required />
+                <span>days</span>
+            </div>
+            <span asp-validation-for="DurationDays" class="text-danger"></span>
+        </div>
+    </div>
+    <label asp-for="Description"></label>
+    <textarea asp-for="Description" rows="4" required></textarea>
+    <span asp-validation-for="Description" class="text-danger"></span>
+
+    <div class="actions">
+        <a asp-action="Index">Cancel</a>
+        <button type="submit">Save plan</button>
+    </div>
+</form>

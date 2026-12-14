@@ -1,3 +1,4 @@
+using GymManagement.Repositories;
 using GymManagement.Data;
 using GymManagement.Models;
 using Microsoft.EntityFrameworkCore;
@@ -5,6 +6,7 @@ using System.Text.Json;
 
 var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddControllersWithViews();
+builder.Services.AddScoped<IPlanRepository, PlanRepository>();
 builder.Services.AddDbContext<GymDbContext>(options =>
     options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
 

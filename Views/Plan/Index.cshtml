@@ -4,6 +4,10 @@
 }
 
 <h1>Plans</h1>
+@if (TempData["Success"] is string message)
+{
+    <p class="notice" role="status">@message</p>
+}
 <p>Membership options for gym members</p>
 @if (!Model.Any())
 {
@@ -19,9 +23,10 @@
                     @(plan.IsActive ? "Active" : "Inactive")
                 </span>
             </div>
-            <div><strong>@plan.Price.ToString("N0")</strong> EGP</div>
+            <div><strong>@plan.Price.ToString("N2")</strong> EGP</div>
             <b>@plan.DurationDays days</b>
             <p>@plan.Description</p>
+            <a class="edit-link" asp-action="Edit" asp-route-id="@plan.Id" aria-label="Edit @plan.Name">Edit</a>
         </article>
     }
 </div>
