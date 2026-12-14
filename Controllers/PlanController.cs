@@ -1,5 +1,6 @@
 using GymManagement.Data;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
 
 namespace GymManagement.Controllers;
 
@@ -14,7 +15,10 @@ public class PlanController : Controller
 
     public IActionResult Index()
     {
-        var plans = _context.Plans.OrderBy(p => p.DurationDays).ToList();
+        var plans = _context.Plans
+     .AsNoTracking()
+     .OrderBy(p => p.DurationDays)
+     .ToList();
         return View(plans);
     }
 }
