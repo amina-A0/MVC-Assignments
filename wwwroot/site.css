@@ -1,0 +1,26 @@
+body { margin:0; display:grid; grid-template-columns:210px 1fr; background:#f4f7fb; color:#192b50; font:15px/1.5 system-ui; }
+aside { min-height:100vh; background:#19294a; color:white; padding:30px 16px; }
+nav { display:grid; margin-top:25px; color:#b8c6de; }
+nav > * { padding:10px 14px; }
+nav small { margin-top:14px; letter-spacing:2px; font-size:11px; }
+nav a { background:#304879; border-radius:8px; color:white; text-decoration:none; }
+header, main, footer { padding:20px 4%; }
+header { background:white; }
+time { float:right; }
+footer, p, time { color:#536580; font-size:14px; }
+h1 { font-size:30px; margin:12px 0; font-weight:700; }
+h1::after { content:""; display:block; width:44px; height:4px; background:#416bf1; margin-top:10px; }
+.plans { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr)); gap:16px; margin-top:28px; }
+.card { background:white; border:1px solid #dde4ef; border-radius:14px; padding:20px; color:inherit; }
+.heading { display:flex; justify-content:space-between; align-items:center; gap:6px; }
+h2 { font-size:16px; font-weight:700; margin:0; }
+.status { background:#edf0f6; color:#52647f; font-size:12px; padding:4px 9px; border-radius:20px; }
+.active { background:#def5eb; color:#146949; }
+.card strong { font-size:32px; }
+.card p { border-top:1px solid #edf0f6; padding-top:14px; margin:16px 0 0; }
+@media(max-width:760px) {
+    body { display:block; }
+    aside { min-height:auto; padding:16px; }
+    nav { display:inline; margin-left:16px; }
+    nav span, nav small { display:none; }
+}

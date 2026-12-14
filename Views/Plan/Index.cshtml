@@ -1,0 +1,27 @@
+@model List<Plan>
+@{
+    ViewData["Title"] = "Plans";
+}
+
+<h1>Plans</h1>
+<p>Membership options for gym members</p>
+@if (!Model.Any())
+{
+    <p>No plans available.</p>
+}
+<div class="plans">
+    @foreach (var plan in Model)
+    {
+        <article class="card">
+            <div class="heading">
+                <h2>@plan.Name</h2>
+                <span class="status @(plan.IsActive ? "active" : "")">
+                    @(plan.IsActive ? "Active" : "Inactive")
+                </span>
+            </div>
+            <div><strong>@plan.Price.ToString("N0")</strong> EGP</div>
+            <b>@plan.DurationDays days</b>
+            <p>@plan.Description</p>
+        </article>
+    }
+</div>

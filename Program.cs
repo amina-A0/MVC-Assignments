@@ -1,0 +1,29 @@
+using GymManagement.Data;
+using GymManagement.Models;
+using Microsoft.EntityFrameworkCore;
+using System.Text.Json;
+
+var builder = WebApplication.CreateBuilder(args);
+builder.Services.AddControllersWithViews();
+builder.Services.AddDbContext<GymDbContext>(options =>
+    options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
+
+var app = builder.Build();
+
+// Prepare the local demo database on first run.
+using (var scope = app.Services.CreateScope())
+{
+    var context = scope.ServiceProvider.GetRequiredService<GymDbContext>();
+    context.Database.Migrate();
+    if (!context.Plans.Any())
+    {
+        var path = Path.Combine(app.Environment.ContentRootPath, "Data", "plans.json");
+        var plans = JsonSerializer.Deserialize<List<Plan>>(File.ReadAllText(path));
+        context.Plans.AddRange(plans!);
+        context.SaveChanges();
+    }
+}
+
+app.UseStaticFiles();
+app.MapControllerRoute("default", "{controller=Plan}/{action=Index}/{id?}");
+app.Run();
