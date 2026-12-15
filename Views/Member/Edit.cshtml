@@ -2,9 +2,13 @@
 @{ ViewData["Title"] = "Edit member"; }
 <h1>@ViewData["Title"]</h1>
 <p>Name, date of birth and gender stay unchanged.</p>
-<form class="card edit-form" method="post" asp-action="Edit" asp-route-id="@ViewContext.RouteData.Values["id"]">
+<form class="card edit-form" method="post" enctype="multipart/form-data" asp-action="Edit" asp-route-id="@ViewContext.RouteData.Values["id"]">
     <div asp-validation-summary="ModelOnly" class="text-danger"></div>
-    <h2>Contact details</h2>
+    <h2>Profile photo</h2>
+    <label asp-for="PhotoFile">Photo (optional)</label>
+    <input asp-for="PhotoFile" type="file" accept=".jpg,.jpeg,.png" />
+    <small>PNG or JPEG, up to 5 MB. Leave empty to keep the current photo.</small>
+    <h2 class="mt-4">Contact details</h2>
     <small>Email and phone must be unique.</small>
     <div class="fields">
         <div>

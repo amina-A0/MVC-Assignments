@@ -1,0 +1,23 @@
+@model SessionViewModel
+@{ ViewData["Title"] = "Session details"; }
+<a asp-action="Index">All sessions</a>
+<div class="heading mb-3">
+    <h1>@Model.Description</h1>
+    <partial name="_SessionActions" model="Model" />
+</div>
+<div class="profile">
+    <section class="card">
+        <h2>Schedule</h2>
+        <dl class="fields">
+            <div><dt>Starts</dt><dd>@Model.StartDate.ToString("ddd, dd MMM yyyy · hh:mm tt")</dd></div>
+            <div><dt>Ends</dt><dd>@Model.EndDate.ToString("ddd, dd MMM yyyy · hh:mm tt")</dd></div>
+            <div><dt>Duration</dt><dd>@((Model.EndDate - Model.StartDate).TotalMinutes.ToString("0")) minutes</dd></div>
+            <div><dt>Capacity</dt><dd>@Model.Capacity people</dd></div>
+        </dl>
+    </section>
+    <section class="card summary">
+        <h2>Trainer</h2>
+        <h3>@Model.TrainerName</h3>
+        <a class="text-white" asp-controller="Trainer" asp-action="Details" asp-route-id="@Model.TrainerId">View trainer →</a>
+    </section>
+</div>

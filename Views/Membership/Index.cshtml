@@ -1,0 +1,34 @@
+@model List<MembershipViewModel>
+@{ ViewData["Title"] = "Memberships"; }
+<div class="heading">
+    <h1>Memberships</h1>
+    <a class="primary" asp-action="Create">+ New membership</a>
+</div>
+<p>Current and scheduled plans. Renewals start after the previous plan ends.</p>
+<div class="heading mb-3">
+    <input class="form-control search" type="search" aria-label="Search memberships" placeholder="Search by member or plan" />
+    <small id="count">@Model.Count memberships</small>
+</div>
+<p id="empty" hidden>No matching memberships.</p>
+<div class="card table-responsive">
+<table class="table align-middle mb-0">
+    <thead><tr><th>Member</th><th>Plan</th><th>Period</th><th>Time left</th><th>Status</th><th>Action</th></tr></thead>
+    <tbody>
+    @foreach (var item in Model)
+    {
+        <tr data-entry>
+            <td>@item.MemberName</td><td>@item.PlanName</td>
+            <td>@item.StartDate.ToString("dd MMM yyyy") – @item.EndDate.ToString("dd MMM yyyy")</td>
+            <td>@item.DaysLeft days</td>
+            <td><span class="status @item.Status">@item.Status</span></td>
+            <td>
+                <form asp-action="Cancel" asp-route-id="@item.Id" method="post" onsubmit="return confirm('Cancel this membership?')">
+                    <button class="btn btn-sm btn-outline-danger">Cancel</button>
+                </form>
+            </td>
+        </tr>
+    }
+    </tbody>
+</table>
+</div>
+@section Scripts { <script src="~/search.js"></script> }

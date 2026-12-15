@@ -5,6 +5,7 @@ namespace GymManagement.ViewModels;
 
 public class MemberViewModel
 {
+    public string? Photo { get; set; }
     public int Id { get; set; }
     public string Name { get; set; } = "";
     public string Email { get; set; } = "";
@@ -25,6 +26,8 @@ public class MemberDetailsViewModel : MemberViewModel
 
 public class UpdateMemberViewModel
 {
+    public IFormFile? PhotoFile { get; set; }
+
     [Required, EmailAddress, StringLength(254)]
     public string Email { get; set; } = "";
 

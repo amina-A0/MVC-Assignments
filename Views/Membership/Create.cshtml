@@ -1,0 +1,19 @@
+@model CreateMembershipViewModel
+@{ ViewData["Title"] = "New membership"; }
+<h1>New membership</h1>
+<p>Choose a member and an active plan. The plan duration determines the end date.</p>
+<form class="card edit-form" asp-action="Create" method="post">
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+    <label asp-for="MemberId"></label>
+    <select asp-for="MemberId" asp-items="ViewBag.Members"><option value="">Choose a member</option></select>
+    <span asp-validation-for="MemberId" class="text-danger"></span>
+    <label asp-for="PlanId"></label>
+    <select asp-for="PlanId" asp-items="ViewBag.Plans"><option value="">Choose a plan</option></select>
+    <span asp-validation-for="PlanId" class="text-danger"></span>
+    <label asp-for="StartDate"></label>
+    <input asp-for="StartDate" min="@DateTime.Today.ToString("yyyy-MM-dd")" />
+    <span asp-validation-for="StartDate" class="text-danger"></span>
+    <small>Leave empty for today. Overlapping renewals will be queued.</small>
+    <div class="actions"><a asp-action="Index">Cancel</a><button>Create membership</button></div>
+</form>
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

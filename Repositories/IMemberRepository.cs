@@ -2,12 +2,7 @@ using GymManagement.Models;
 
 namespace GymManagement.Repositories;
 
-public interface IMemberRepository
+public interface IMemberRepository : IGenericRepository<Member>
 {
-    List<Member> GetAll();
-    Member? GetById(int id);
     bool ContactExists(string email, string phone, int exceptId);
-    void Add(Member member);
-    void Delete(Member member);
-    void SaveChanges();
 }

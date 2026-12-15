@@ -1,0 +1,30 @@
+@model List<SessionViewModel>
+@{ ViewData["Title"] = "Sessions"; }
+<div class="heading">
+    <h1>Sessions</h1>
+    <a asp-action="Create" class="primary">+ Schedule session</a>
+</div>
+<p>Edit upcoming sessions. Ongoing sessions cannot be removed.</p>
+<div class="schedule-bar">
+    <div class="filters">
+        @foreach (var status in new[] { "All", "Upcoming", "Ongoing", "Completed" })
+        {
+            var count = status == "All" ? Model.Count : Model.Count(s => s.Status == status);
+            <button data-filter="@status" aria-pressed="@(status == "All" ? "true" : "false")">@status <strong>@count</strong></button>
+        }
+    </div>
+    <input id="lookup" type="search" class="form-control" aria-label="Search sessions" placeholder="Search by trainer or description" />
+</div>
+@foreach (var item in Model)
+{
+    <article class="slot" data-state="@item.Status">
+        <div class="calendar">@item.StartDate.ToString("dd")<small>@item.StartDate.ToString("MMM yyyy")</small></div>
+        <div class="slot-text">
+            <h2>@item.Description</h2>
+            <div>@item.StartDate.ToString("hh:mm tt") – @item.EndDate.ToString(item.StartDate.Date == item.EndDate.Date ? "hh:mm tt" : "dd MMM yyyy hh:mm tt") · @item.TrainerName · @item.Capacity spots</div>
+        </div>
+        <partial name="_SessionActions" model="item" />
+    </article>
+}
+<p class="card" id="empty" hidden="@(Model.Count > 0)">No matching sessions. Add a trainer before scheduling your first class.</p>
+@section Scripts { <script src="~/sessions.js"></script> }

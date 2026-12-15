@@ -1,0 +1,16 @@
+@model SessionForm
+@{ ViewData["Title"] = "Edit session"; }
+<h1>@ViewData["Title"]</h1>
+<p>Choose a future start time. A trainer can only run one session at a time.</p>
+@if (((Microsoft.AspNetCore.Mvc.Rendering.SelectList)ViewBag.Trainers).Any())
+{
+    <form class="card edit-form" method="post" asp-action="Edit" asp-route-id="@ViewContext.RouteData.Values["id"]">
+        <partial name="_Form" model="Model" />
+        <div class="actions"><a asp-action="Index">Cancel</a><button>Save session</button></div>
+    </form>
+}
+else
+{
+    <a class="primary" asp-controller="Trainer" asp-action="Create">Add your first trainer</a>
+}
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }
