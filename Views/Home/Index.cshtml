@@ -1,0 +1,56 @@
+@model DashboardViewModel
+@{
+    ViewData["Title"] = "Dashboard";
+    var metrics = new[] {
+        ("Members", Model.Members, "Member"),
+        ("Active members", Model.ActiveMembers, "Membership"),
+        ("Trainers", Model.Trainers, "Trainer"),
+        ("Upcoming sessions", Model.Upcoming, "Session"),
+        ("Ongoing sessions", Model.Ongoing, "Session"),
+        ("Completed sessions", Model.Completed, "Session")
+    };
+}
+<section class="welcome">
+    <div><h1>Welcome back, @User.Identity?.Name</h1><span>Here's what's happening at the gym today.</span></div>
+    <div class="shortcuts">
+        <a asp-controller="Member" asp-action="Create">+ Add member</a>
+        <a asp-controller="Membership" asp-action="Create">New membership</a>
+    </div>
+</section>
+<div class="metrics">
+    @foreach (var (title, value, controller) in metrics)
+    {
+        <a asp-controller="@controller" asp-action="Index">
+            <strong>@value</strong><span>@title</span>
+        </a>
+    }
+</div>
+<div class="panels">
+    <section class="card">
+        <div class="heading"><h2>Sessions</h2><small>@Model.Total total</small></div>
+        <div class="distribution" aria-hidden="true">
+            <div style="flex:@Model.Upcoming"></div>
+            <div style="flex:@Model.Ongoing"></div>
+            <div style="flex:@Model.Completed"></div>
+        </div>
+        <div class="legend">
+            <div>Upcoming <b>@Model.Upcoming</b></div>
+            <div>Ongoing <b>@Model.Ongoing</b></div>
+            <div>Completed <b>@Model.Completed</b></div>
+        </div>
+        <a class="mt-auto" asp-controller="Session" asp-action="Index">View schedule →</a>
+    </section>
+    <section class="card">
+        <div class="heading"><h2>Membership coverage</h2><small>@Model.ActivePlans active plans</small></div>
+        <div class="coverage">
+            <div class="ring" style="--percent:@(Model.Coverage)%"><strong>@Model.Coverage%</strong></div>
+            <div>@Model.ActiveMembers of @Model.Members members have a current membership.</div>
+        </div>
+        <div class="links">
+            <a asp-controller="Member" asp-action="Index">Members</a>
+            <a asp-controller="Trainer" asp-action="Index">Trainers</a>
+            <a asp-controller="Plan" asp-action="Index">Plans</a>
+            <a asp-controller="Membership" asp-action="Index">Memberships</a>
+        </div>
+    </section>
+</div>

@@ -1,0 +1,14 @@
+@{ ViewData["Title"] = "Check your inbox"; }
+@inject Microsoft.Extensions.Options.IOptions<GymManagement.Services.MailSettings> Settings
+<div class="mark">✉</div>
+<h1>Check your inbox</h1>
+<p>If the email belongs to a staff account, a reset link will be sent.</p>
+<div class="alert alert-primary">The link works once and expires in two hours.</div>
+<environment include="Development">
+    @if (!Settings.Value.UseSmtp)
+    {
+        <p>Local demo only. For a registered address, open the latest preview using Win + R and the path below.</p>
+        <code>%LOCALAPPDATA%\GymManagement06\Reset.html</code>
+    }
+</environment>
+<a asp-action="Login">← Back to login</a>

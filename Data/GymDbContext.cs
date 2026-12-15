@@ -1,10 +1,11 @@
+using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using GymManagement.Models;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
 namespace GymManagement.Data;
 
-public class GymDbContext : DbContext
+public class GymDbContext : IdentityDbContext<ApplicationUser>
 {
     public GymDbContext(DbContextOptions<GymDbContext> options) : base(options) { }
 
@@ -16,6 +17,7 @@ public class GymDbContext : DbContext
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
+        base.OnModelCreating(modelBuilder);
         ConfigureUser(modelBuilder.Entity<Member>(), "Members");
         ConfigureUser(modelBuilder.Entity<Trainer>(), "Trainers");
         modelBuilder.Entity<Member>().Property(m => m.CreatedAt).HasColumnName("JoinDate");
