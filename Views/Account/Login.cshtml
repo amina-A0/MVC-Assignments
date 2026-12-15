@@ -1,0 +1,21 @@
+@model LoginViewModel
+@{ ViewData["Title"] = "Login"; }
+<div class="mark">G</div>
+<h1>Welcome back</h1>
+<p>Sign in with your staff account to manage the gym.</p>
+<form method="post" asp-action="Login">
+    <input asp-for="ReturnUrl" type="hidden" />
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+    <label asp-for="Email"></label>
+    <input asp-for="Email" class="form-control" placeholder="name@example.com" autocomplete="username" />
+    <span asp-validation-for="Email" class="text-danger"></span>
+    <label asp-for="Password"></label>
+    <input asp-for="Password" class="form-control" autocomplete="current-password" />
+    <span asp-validation-for="Password" class="text-danger"></span>
+    <div class="options">
+        <label><input asp-for="RememberMe" /> Remember me</label>
+        <a asp-action="ForgetPassword">Forgot password?</a>
+    </div>
+    <button>Login</button>
+</form>
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

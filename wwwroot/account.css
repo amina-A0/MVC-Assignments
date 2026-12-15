@@ -1,0 +1,28 @@
+* { box-sizing:border-box; }
+body { margin:0; background:#f4f7fb; color:#192d55; font:15px/1.55 system-ui,sans-serif; }
+.login { display:grid; grid-template-columns:1fr 1fr; }
+aside, main { min-height:100vh; display:flex; }
+aside { padding:7% 11%; flex-direction:column; justify-content:space-between; background:radial-gradient(circle at 100% 20%,#284f87,transparent 55%),linear-gradient(150deg,#122345,#1f3b68); color:white; }
+.brand,aside small { letter-spacing:2px; font-size:13px; font-weight:700; }
+.brand b,.mark { display:inline-grid; place-items:center; width:44px; height:44px; border-radius:12px; background:#fff; color:#183466; font-size:22px; margin-right:8px; }
+.mark { background:#edf3ff; margin-bottom:18px; }
+aside h2 { font-weight:750; font-size:clamp(32px,3.7vw,64px); line-height:1.12; letter-spacing:-1.6px; }
+aside p { color:#d5e3fa; margin:18px 0 34px; max-width:400px; font-size:17px; }
+ul { padding:0; list-style:none; }
+li { margin:17px 0; }
+li::before { content:'✓'; margin-right:14px; background:#ffffff18; padding:5px 8px; border-radius:7px; }
+main { justify-content:center; align-items:center; padding:24px; }
+section { background:white; width:min(100%,435px); padding:clamp(22px,3vw,40px); border:1px solid #e1e8f3; box-shadow:0 10px 32px #163a6b0b; border-radius:20px; overflow-wrap:anywhere; }
+h1 { font-size:28px; font-weight:750; letter-spacing:-.7px; }
+p,small { color:#536680; }
+label { display:block; font-weight:600; margin:17px 0 6px; font-size:14px; }
+.form-control,button { border-radius:9px; padding:11px 13px; }
+button { background:#203e75; border:none; color:white; font-weight:600; width:100%; margin-top:22px; }
+button:hover { background:#315da1; }
+.options { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; margin-top:18px; font-size:14px; }
+.options label { margin:0; font-weight:400; }
+a { color:#2455aa; text-decoration:none; }
+a:hover { text-decoration:underline; }
+section > a { display:block; margin-top:18px; text-align:center; }
+.text-danger { display:block; font-size:14px; }
+@media(max-width:780px) { .login { display:block; } aside { display:none; } main { padding:14px; } }

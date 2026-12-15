@@ -11,6 +11,7 @@
     <aside>
         <strong>GYM</strong> Management
         <nav class="page-@ViewContext.RouteData.Values["controller"]">
+            <a asp-controller="Home" asp-action="Index">Dashboard</a>
             <small>PEOPLE</small>
             <a asp-controller="Member" asp-action="Index">Members</a>
             <a asp-controller="Trainer" asp-action="Index">Trainers</a>
@@ -21,7 +22,14 @@
         </nav>
     </aside>
     <div>
-        <header>Gym / @ViewData["Title"] <time>@DateTime.Today.ToString("ddd, dd MMM yyyy")</time></header>
+        <header class="topline">
+            <span>Gym / @ViewData["Title"]</span>
+            <time>@DateTime.Today.ToString("ddd, dd MMM yyyy")</time>
+            <strong>@User.Identity?.Name</strong>
+            <form asp-controller="Account" asp-action="Logout" method="post">
+                <button class="btn btn-sm btn-outline-secondary">Logout</button>
+            </form>
+        </header>
         <main>
             @if (TempData["Success"] is string message) { <p class="notice" role="status">@message</p> }
             @if (TempData["Error"] is string error) { <p class="alert alert-danger">@error</p> }

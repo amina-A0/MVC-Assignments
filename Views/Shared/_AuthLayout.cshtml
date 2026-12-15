@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="referrer" content="no-referrer" />
+    <title>@ViewData["Title"] · Gym Management</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/account.css" />
+</head>
+<body class="@(ViewData["Title"] as string == "Login" ? "login" : "")">
+    @if (ViewData["Title"] as string == "Login")
+    {
+        <aside>
+            <div class="brand"><b>G</b> GYM MANAGEMENT</div>
+            <div>
+                <h2>Run your gym<br/>from one place.</h2>
+                <p>Manage memberships, schedule sessions and track activity across the gym.</p>
+                <ul><li>Members &amp; plans</li><li>Trainers &amp; sessions</li><li>Live dashboard</li></ul>
+            </div>
+            <small>STAFF PORTAL</small>
+        </aside>
+    }
+    <main>
+        <section>
+            @if (TempData["SuccessMessage"] is string message)
+            {
+                <div role="status" class="alert alert-success">@message</div>
+            }
+            @RenderBody()
+        </section>
+    </main>
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>
