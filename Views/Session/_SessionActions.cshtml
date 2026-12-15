@@ -1,0 +1,16 @@
+@model SessionViewModel
+<div class="tools align-items-center">
+    <span class="status @Model.Status">@Model.Status</span>
+    @if (ViewContext.RouteData.Values["action"]?.ToString() == "Index")
+    {
+        <a asp-action="Details" asp-route-id="@Model.Id">View</a>
+    }
+    @if (Model.CanEdit)
+    {
+        <a asp-action="Edit" asp-route-id="@Model.Id">Edit</a>
+    }
+    @if (Model.CanDelete)
+    {
+        <a asp-action="Delete" asp-route-id="@Model.Id" class="text-danger">Delete</a>
+    }
+</div>

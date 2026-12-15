@@ -8,6 +8,10 @@ public class GymProfile : Profile
 {
     public GymProfile()
     {
+        CreateMap<Session, SessionForm>();
+        CreateMap<SessionForm, Session>(MemberList.None);
+        CreateMap<Session, SessionViewModel>()
+            .ForMember(v => v.Status, o => o.Ignore());
         CreateMap<Plan, PlanViewModel>();
         CreateMap<Plan, UpdatePlanViewModel>()
             .ForMember(v => v.PlanName, o => o.MapFrom(p => p.Name));
@@ -18,6 +22,7 @@ public class GymProfile : Profile
             .ForMember(v => v.Address, o => o.MapFrom(x =>
                 $"{x.Address.BuildingNumber} - {x.Address.Street} - {x.Address.City}"));
         CreateMap<Member, UpdateMemberViewModel>()
+            .ForMember(v => v.PhotoFile, o => o.Ignore())
             .ForMember(v => v.BuildingNumber, o => o.MapFrom(x => x.Address.BuildingNumber))
             .ForMember(v => v.City, o => o.MapFrom(x => x.Address.City))
             .ForMember(v => v.Street, o => o.MapFrom(x => x.Address.Street));

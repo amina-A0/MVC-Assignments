@@ -17,7 +17,12 @@
     @foreach (var item in Model)
     {
         <tr data-entry>
-            <td><strong>@item.Name</strong><br/><small>@item.Email</small></td>
+            <td>
+                @if (item.Photo != null)
+                {
+                    <img class="avatar float-start" src="@Url.Action("Picture", new { name = item.Photo })" alt="" />
+                }
+                <strong>@item.Name</strong><br/><small>@item.Email</small></td>
             <td>@item.Phone</td>
             <td>@item.Gender</td>
             <td><div class="tools">

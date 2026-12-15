@@ -26,15 +26,16 @@ public class MemberController : Controller
     public IActionResult Create() => View();
 
     [HttpPost, ValidateAntiForgeryToken]
-    public IActionResult Create(CreateMemberViewModel model)
+    public async Task<IActionResult> Create(CreateMemberViewModel model, CancellationToken ct)
     {
         if (model.DateOfBirth >= DateOnly.FromDateTime(DateTime.Today))
             ModelState.AddModelError(nameof(model.DateOfBirth), "Select a past date.");
 
         if (!ModelState.IsValid) return View(model);
-        if (!_service.Create(model))
+        var error = await _service.CreateAsync(model, ct);
+        if (error != null)
         {
-            ModelState.AddModelError("", "Email or phone is already in use.");
+            ModelState.AddModelError("", error);
             return View(model);
         }
 
@@ -51,14 +52,13 @@ public class MemberController : Controller
     }
 
     [HttpPost, ValidateAntiForgeryToken]
-    public IActionResult Edit([FromRoute] int id, UpdateMemberViewModel model)
+    public async Task<IActionResult> Edit([FromRoute] int id, UpdateMemberViewModel model, CancellationToken ct)
     {
         if (!ModelState.IsValid) return View(model);
-        var saved = _service.Update(id, model);
-        if (saved == null) return Missing();
-        if (saved == false)
+        var error = await _service.UpdateAsync(id, model, ct);
+        if (error != null)
         {
-            ModelState.AddModelError("", "Email or phone is already in use.");
+            ModelState.AddModelError("", error);
             return View(model);
         }
 
@@ -83,6 +83,14 @@ public class MemberController : Controller
 
         TempData["Success"] = "Member deleted.";
         return RedirectToAction(nameof(Index));
+    }
+
+    [HttpGet]
+    public IActionResult Picture(string name, [FromServices] IAttachmentService photos)
+    {
+        var file = photos.GetFile(name, "members");
+        if (file == null) return NotFound();
+        return File(file.Value.Stream, file.Value.ContentType);
     }
 
     private IActionResult Missing()

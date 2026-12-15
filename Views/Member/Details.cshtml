@@ -2,7 +2,13 @@
 @{ ViewData["Title"] = Model.Name; }
 <a asp-action="Index">All members</a>
 <div class="heading">
-    <h1>@Model.Name</h1>
+    <h1>
+        @if (Model.Photo != null)
+        {
+            <img class="avatar" src="@Url.Action("Picture", new { name = Model.Photo })" alt="" />
+        }
+        @Model.Name
+    </h1>
     <div class="tools">
         <a asp-action="Edit" asp-route-id="@Model.Id">Edit</a>
         <a class="text-danger" asp-action="Delete" asp-route-id="@Model.Id">Delete</a>

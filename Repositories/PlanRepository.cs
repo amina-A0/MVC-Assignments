@@ -4,28 +4,13 @@ using Microsoft.EntityFrameworkCore;
 
 namespace GymManagement.Repositories;
 
-public class PlanRepository : IPlanRepository
+public class PlanRepository : GenericRepository<Plan>, IPlanRepository
 {
-    private readonly GymDbContext _context;
+    public PlanRepository(GymDbContext context) : base(context) { }
 
-    public PlanRepository(GymDbContext context)
-    {
-        _context = context;
-    }
-
-    public List<Plan> GetAll()
+    public override List<Plan> GetAll()
     {
         return _context.Plans.AsNoTracking()
             .OrderBy(p => p.DurationDays).ToList();
-    }
-
-    public Plan? Find(int id)
-    {
-        return _context.Plans.Find(id);
-    }
-
-    public void SaveChanges()
-    {
-        _context.SaveChanges();
     }
 }

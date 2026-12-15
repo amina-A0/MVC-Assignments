@@ -1,18 +1,32 @@
-# Gym Management • MVC Session 04
+# Gym Management • MVC Session 05
 
-Open GymManagement.sln in Visual Studio with the ASP.NET workload and .NET 8 SDK. Restore NuGet packages, then press Ctrl+F5. The default connection uses Windows authentication on the local SQL Server instance (.) and reuses GymSession02. No new migration is needed. AutoMapper 16.3 may log a license reminder during development.
+Open GymManagement.sln in Visual Studio with the ASP.NET workload, .NET 8 SDK and a local SQL Server default instance. Restore packages and press Ctrl+F5. Windows authentication connects to GymSession02. Existing Session 04 tables already contain the photo, session and membership fields. Only plans are seeded. AutoMapper may display a development license notice.
 
-## Demo
+## Sessions
 
-- /Plan lists plans. Activate or deactivate by POST. Only active plans can be edited.
-- /Member lists members. Add, search, view, update contact details and delete after confirmation. Details show the latest membership. Active memberships block deletion.
-- /Trainer lists trainers. Add a trainer with a specialty. Hire date defaults to today. Only contact details, address and specialty can be edited. The confirmation screen follows slide 78 and protects all recorded sessions, including future ones as required by slide 73.
-- The membership and session menu labels are placeholders. Only plans have seed data.
+1. Add a trainer under Trainers. Open Sessions and choose Schedule session.
+2. Schedule Yoga for tomorrow from 10:00 to 11:00, capacity 12. Check the trainer and time in Details.
+3. Try a second class with the same trainer from 10:30 to 11:30. It overlaps. A class starting at 11:00 is allowed.
+4. Edit the first class and try capacities 0, 1, 25 and 26. Only 1 through 25 are valid. Try an end time equal to the start time.
+5. For a live status check, create a short class starting two minutes from now and ending two minutes later. Refresh before, during and after it.
 
-## Code walkthrough
+| Status | Edit | Delete |
+| --- | --- | --- |
+| Upcoming | Yes | Yes |
+| Ongoing | No | No |
+| Completed | No | Yes |
 
-Start with TrainerController.Create. MVC validates the form. TrainerService checks for an existing email or phone within Trainers. GymProfile maps the input to a Trainer and its address. TrainerRepository saves it. The redirect shows a one-time message. Edit maps onto the tracked entity so the original identity and hire date stay intact. Member uses the same pattern.
+Status follows the server clock and is calculated when a page is requested. The delete rule follows slide 54. Delete requires confirmation and POST. The service checks the stored record again when the form is submitted.
 
-## Checks
+### Follow a request through the code
 
-Create a test trainer with a unique email and Egyptian mobile number. Try the same phone again. Edit the specialty, refresh Details, then cancel a deletion. Finally confirm deletion of the test record. Try a missing ID and a plan duration above 365. Use test data only.
+- SessionController accepts the form and checks ModelState. SelectList supplies the trainer choices.
+- SessionService checks the dates, trainer, capacity and schedule. It returns a message for invalid data and null for success.
+- SessionRepository extends GenericRepository and uses Include to load the trainer. Two intervals overlap when the new start is before the old end and the new end is after the old start. An edit excludes its own row.
+- SessionForm contains editable fields. SessionViewModel also supplies the trainer name, computed status and available actions.
+
+## Memberships and photos
+
+Register a member with an optional PNG or JPEG up to 5 MB. Pictures are saved in members/ outside wwwroot. Keep this directory out of Git. The database only stores the generated file name. Editing without a file retains the old photo.
+
+Choose a member and active plan. A blank start date means today. Renewals queue behind existing subscriptions. Cancelling a future membership removes it. Cancelling a started membership ends it immediately and preserves the record. Test with sample data.

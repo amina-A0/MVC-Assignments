@@ -2,9 +2,6 @@ using GymManagement.Models;
 
 namespace GymManagement.Repositories;
 
-public interface IPlanRepository
+public interface IPlanRepository : IGenericRepository<Plan>
 {
-    List<Plan> GetAll();
-    Plan? Find(int id);
-    void SaveChanges();
 }

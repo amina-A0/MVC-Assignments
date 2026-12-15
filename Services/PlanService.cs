@@ -22,14 +22,14 @@ public class PlanService : IPlanService
 
     public UpdatePlanViewModel? GetForEdit(int id)
     {
-        var plan = _repository.Find(id);
+        var plan = _repository.GetById(id);
         if (plan == null || !plan.IsActive) return null;
         return _mapper.Map<UpdatePlanViewModel>(plan);
     }
 
     public bool? UpdatePlan(int id, UpdatePlanViewModel model)
     {
-        var plan = _repository.Find(id);
+        var plan = _repository.GetById(id);
         if (plan == null) return null;
         if (!plan.IsActive) return false;
 
@@ -43,7 +43,7 @@ public class PlanService : IPlanService
 
     public bool? ToggleStatus(int id)
     {
-        var plan = _repository.Find(id);
+        var plan = _repository.GetById(id);
         if (plan == null) return null;
 
         plan.IsActive = !plan.IsActive;
