@@ -1,0 +1,28 @@
+@model List<TrainerViewModel>
+@{ ViewData["Title"] = "Trainers"; }
+<div class="heading">
+    <h1>Trainers</h1>
+    <a class="primary" asp-action="Create">+ Add trainer</a>
+</div>
+<p>Manage the coaching team and their specialties.</p>
+<div class="heading mb-3">
+    <input class="form-control search" type="search" aria-label="Search trainers" placeholder="Search trainers..." />
+    <small id="count">@Model.Count trainers</small>
+</div>
+<p id="empty" hidden>No matching trainers.</p>
+<div class="plans">
+    @foreach (var item in Model)
+    {
+        <article data-entry class="card">
+            <h2>@item.Name</h2>
+            <small>@item.Specialties</small>
+            <p>@item.Email<br/>@item.Phone</p>
+            <div class="tools">
+                <a asp-action="Details" asp-route-id="@item.Id">View</a>
+                <a asp-action="Edit" asp-route-id="@item.Id">Edit</a>
+                <a class="text-danger" asp-action="Delete" asp-route-id="@item.Id">Delete</a>
+            </div>
+        </article>
+    }
+</div>
+@section Scripts { <script src="~/search.js"></script> }

@@ -1,0 +1,16 @@
+@model MemberDetailsViewModel
+@{ ViewData["Title"] = "Delete member"; }
+<section class="card confirm">
+    <h1>Delete this member?</h1>
+    <p>This will remove the profile and membership history.</p>
+    <h2>@Model.Name</h2>
+    <p>@Model.Email</p>
+    @if (Model.DeleteWarning != null)
+    {
+        <div class="alert alert-warning">@Model.DeleteWarning</div>
+    }
+    <form class="actions" asp-action="Delete" asp-route-id="@Model.Id" method="post">
+        <a asp-action="Index">Keep member</a>
+        <button class="off" disabled="@(Model.DeleteWarning != null)">Delete</button>
+    </form>
+</section>

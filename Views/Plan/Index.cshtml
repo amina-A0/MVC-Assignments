@@ -1,13 +1,9 @@
-@model List<Plan>
+@model List<PlanViewModel>
 @{
     ViewData["Title"] = "Plans";
 }
 
 <h1>Plans</h1>
-@if (TempData["Success"] is string message)
-{
-    <p class="notice" role="status">@message</p>
-}
 <p>Membership options for gym members</p>
 @if (!Model.Any())
 {
@@ -26,7 +22,17 @@
             <div><strong>@plan.Price.ToString("N2")</strong> EGP</div>
             <b>@plan.DurationDays days</b>
             <p>@plan.Description</p>
-            <a class="edit-link" asp-action="Edit" asp-route-id="@plan.Id" aria-label="Edit @plan.Name">Edit</a>
+            <form class="actions" asp-action="ToggleStatus" asp-route-id="@plan.Id" method="post">
+                @if (plan.IsActive)
+                {
+                    <a asp-action="Edit" asp-route-id="@plan.Id">Edit</a>
+                    <button class="off">Deactivate</button>
+                }
+                else
+                {
+                    <button class="on">Activate</button>
+                }
+            </form>
         </article>
     }
 </div>
