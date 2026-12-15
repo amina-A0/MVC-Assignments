@@ -1,3 +1,5 @@
+using GymManagement.Mapping;
+using GymManagement.Services;
 using GymManagement.Repositories;
 using GymManagement.Data;
 using GymManagement.Models;
@@ -6,6 +8,12 @@ using System.Text.Json;
 
 var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddControllersWithViews();
+builder.Services.AddAutoMapper(config => { }, typeof(GymProfile));
+builder.Services.AddScoped<IPlanService, PlanService>();
+builder.Services.AddScoped<IMemberRepository, MemberRepository>();
+builder.Services.AddScoped<IMemberService, MemberService>();
+builder.Services.AddScoped<ITrainerRepository, TrainerRepository>();
+builder.Services.AddScoped<ITrainerService, TrainerService>();
 builder.Services.AddScoped<IPlanRepository, PlanRepository>();
 builder.Services.AddDbContext<GymDbContext>(options =>
     options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));

@@ -1,4 +1,4 @@
-using GymManagement.Repositories;
+using GymManagement.Services;
 using GymManagement.ViewModels;
 using Microsoft.AspNetCore.Mvc;
 
@@ -6,62 +6,54 @@ namespace GymManagement.Controllers;
 
 public class PlanController : Controller
 {
-    private readonly IPlanRepository _planRepository;
+    private readonly IPlanService _service;
 
-    public PlanController(IPlanRepository planRepository)
+    public PlanController(IPlanService service)
     {
-        _planRepository = planRepository;
+        _service = service;
     }
 
-    public IActionResult Index()
-    {
-        return View(_planRepository.GetAll());
-    }
+    public IActionResult Index() => View(_service.GetAll());
 
     [HttpGet]
     public IActionResult Edit([FromRoute] int id)
     {
-        if (id <= 0) return NotFound();
-
-        var plan = _planRepository.Find(id);
-        if (plan == null) return NotFound();
-
-        var model = new UpdatePlanViewModel
-        {
-            PlanName = plan.Name,
-            Description = plan.Description,
-            DurationDays = plan.DurationDays,
-            Price = plan.Price
-        };
-
+        var model = _service.GetForEdit(id);
+        if (model == null) return NotFound();
         return ShowEditForm(model);
     }
 
-    [HttpPost]
-    [ValidateAntiForgeryToken]
+    [HttpPost, ValidateAntiForgeryToken]
     public IActionResult Edit([FromRoute] int id, [FromForm] UpdatePlanViewModel model)
     {
-        if (id <= 0) return NotFound();
-
-        var plan = _planRepository.Find(id);
-        if (plan == null) return NotFound();
-
         if (model.Price != Math.Round(model.Price, 2))
             ModelState.AddModelError(nameof(model.Price), "Use at most two decimal places.");
 
         if (!ModelState.IsValid)
         {
-            model.PlanName = plan.Name;
+            var original = _service.GetForEdit(id);
+            if (original == null) return NotFound();
+            model.PlanName = original.PlanName;
             return ShowEditForm(model);
         }
 
-        plan.Description = model.Description.Trim();
-        plan.Price = model.Price;
-        plan.DurationDays = model.DurationDays;
-        plan.UpdatedAt = DateTime.Now;
-        _planRepository.SaveChanges();
-
+        var saved = _service.UpdatePlan(id, model);
+        if (saved == null) return NotFound();
+        if (saved == false)
+        {
+            TempData["Error"] = "Activate this plan before editing it.";
+            return RedirectToAction(nameof(Index));
+        }
         TempData["Success"] = "Plan updated";
+        return RedirectToAction(nameof(Index));
+    }
+
+    [HttpPost, ValidateAntiForgeryToken]
+    public IActionResult ToggleStatus([FromRoute] int id)
+    {
+        var active = _service.ToggleStatus(id);
+        if (active == null) return NotFound();
+        TempData["Success"] = active.Value ? "Plan activated." : "Plan deactivated.";
         return RedirectToAction(nameof(Index));
     }
 
